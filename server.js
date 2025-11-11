@@ -30,6 +30,20 @@ app.post("/api/tasks", (req, res) => {
   res.status(201).json(newTask);
 });
 
+app.put("/api/tasks/:id", (req, res) => {
+  const { id } = req.params;
+  const { status } = req.body;
+  const tasks = readTasks();
+
+  const taskIndex = tasks.findIndex((t) => t.id == id);
+  if (taskIndex === -1)
+    return res.status(404).json({ message: "Task not found" });
+
+  tasks[taskIndex].status = status;
+  writeTasks(tasks);
+  res.json(tasks[taskIndex]);
+});
+
 app.listen(PORT, () =>
   console.log(`Server running on http://localhost:${PORT}`)
 );
